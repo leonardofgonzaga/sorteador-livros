@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <meta name="theme-color" content="#232a3d" />
+   <title>Sorteio de Livros | Clube de Leitura</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" />
+   <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+   <div class="page-shell">
+      <header class="site-header">
+         <div class="container app-container d-flex align-items-center justify-content-center justify-content-sm-between gap-3">
+            <a class="brand d-inline-flex align-items-center text-decoration-none" href="#inicio"
+               aria-label="Clube de Leitura, início">
+               <!-- Substitua este texto pela imagem da logo quando estiver disponível. -->
+               <span class="logo-placeholder">
+                  <img src="img/logo.png" alt="Clube de Leitura" />
+               </span>
+            </a>
+            <span class="header-label d-none d-sm-inline-flex align-items-center gap-2"><span class="status-dot"></span>
+               UM LIVRO DE CADA VEZ</span>
+         </div>
+      </header>
+
+      <main id="inicio" class="container app-container">
+         <section class="intro row align-items-end g-4">
+            <div class="col-lg-8">
+               <div class="eyebrow"><span class="eyebrow-line"></span> O PRÓXIMO CAPÍTULO COMEÇA AQUI</div>
+               <h1>Boas histórias merecem<br class="d-none d-md-block" /> <em>ser compartilhadas.</em></h1>
+               <p class="intro-text">Reúna as indicações do grupo e descubra, de forma leve e equilibrada, quais serão
+                  as próximas leituras.</p>
+            </div>
+            <div class="col-lg-4 d-none d-lg-flex justify-content-end">
+               <div class="intro-note"><span class="intro-note-icon" aria-hidden="true">✦</span><span>Mais
+                     encontros.<br /><strong>Mais boas histórias.</strong></span></div>
+            </div>
+         </section>
+
+         <div class="row g-4 align-items-start workspace">
+            <div class="col-lg-8">
+               <section class="surface entry-card" aria-labelledby="indicacoes-titulo">
+                  <div class="section-heading d-flex align-items-start gap-3">
+                     <span class="section-icon" aria-hidden="true">✎</span>
+                     <div><span class="section-kicker">PASSO 01</span>
+                        <h2 id="indicacoes-titulo">As indicações</h2>
+                        <p>Comece adicionando os livros indicados pelo grupo.</p>
+                     </div>
+                  </div>
+
+                  <div class="field-heading d-flex flex-wrap justify-content-between gap-2">
+                     <label for="lista" class="form-label mb-0">Lista de indicações</label>
+                     <span class="field-meta">UMA INDICAÇÃO POR LINHA</span>
+                  </div>
+                  <p id="lista-ajuda" class="field-help">Use o formato <strong>Nome da pessoa - Nome do livro</strong>.
+                     Também aceitamos dois-pontos ou vírgula.</p>
+                  <textarea id="lista" class="form-control book-list" aria-describedby="lista-ajuda" placeholder="Exemplo:
+Ana - Duna
+Ana - O Hobbit
+João - 1984">Ana - Duna
+Ana - O Hobbit
+Ana - Fundação
+João - 1984
+Maria - Dom Casmurro
+Maria - Memórias Póstumas
+Carlos - O Senhor dos Anéis
+Carlos - O Silmarillion
+Carlos - Contos Inacabados
+Beatriz - Capitães da Areia
+Lucas - Sapiens
+Lucas - Homo Deus
+Fernanda - Torto Arado
+Fernanda - Salvar o Fogo
+Fernanda - Água Funda
+Rafael - A Revolução dos Bichos
+Juliana - Cem Anos de Solidão
+Juliana - O Amor nos Tempos do Cólera
+Juliana - Crônica de uma Morte Anunciada
+Pedro - O Nome do Vento</textarea>
+                  <div class="input-footnote"><span aria-hidden="true">✳</span> Cada indicação conta para a próxima
+                     história.</div>
+               </section>
+            </div>
+
+            <div class="col-lg-4">
+               <section class="surface settings-card" aria-labelledby="configuracao-titulo">
+                  <div class="section-heading d-flex align-items-start gap-3">
+                     <span class="section-icon settings-icon" aria-hidden="true">☷</span>
+                     <div><span class="section-kicker">PASSO 02</span>
+                        <h2 id="configuracao-titulo">Configure o sorteio</h2>
+                        <p>Do seu jeito, para o seu grupo.</p>
+                     </div>
+                  </div>
+                  <div class="settings-field">
+                     <label for="qtd" class="form-label">Livros a sortear</label>
+                     <input type="number" class="form-control" id="qtd" value="12" min="1" max="500" />
+                     <p class="field-help mb-0">Quantas leituras serão escolhidas?</p>
+                  </div>
+                  <div class="settings-field">
+                     <label for="limite-pote" class="form-label">Agrupar quem indicou até</label>
+                     <input type="number" class="form-control" id="limite-pote" value="2" min="0" max="50"
+                        aria-describedby="pote-ajuda" />
+                     <p id="pote-ajuda" class="field-help mb-0">Use 0 para desativar o pote coletivo.</p>
+                  </div>
+                  <button type="button" class="btn draw-button w-100" onclick="realizarSorteio()"><span
+                        aria-hidden="true">✦</span> Sortear livros <span class="button-arrow"
+                        aria-hidden="true">↗</span></button>
+                  <p class="privacy-note mb-0"><span aria-hidden="true">⌁</span> Seus dados ficam apenas nesta página.
+                  </p>
+               </section>
+
+               <aside class="how-card">
+                  <div class="how-icon" aria-hidden="true">✺</div>
+                  <div>
+                     <h2>Um sorteio mais justo</h2>
+                     <p>As escolhas acontecem em rodadas. Quem indicou poucos livros pode participar pelo pote coletivo.
+                     </p>
+                  </div>
+               </aside>
+            </div>
+         </div>
+
+         <section id="area-resultado" class="surface result-card hidden" aria-labelledby="resultado-titulo"
+            aria-live="polite">
+            <div class="results-header d-flex flex-wrap align-items-center justify-content-between gap-3">
+               <div><span class="section-kicker">O PRÓXIMO CAPÍTULO</span>
+                  <h2 id="resultado-titulo">As histórias escolhidas <span aria-hidden="true">✦</span></h2>
+               </div>
+               <button type="button" class="btn copy-button" id="btn-copiar" onclick="copiarResultado()">📋 Copiar
+                  lista</button>
+            </div>
+            <div id="resumo" class="stats"></div>
+            <ol id="lista-sorteados" class="result-list"></ol>
+         </section>
+      </main>
+
+      <footer
+         class="site-footer container app-container d-flex flex-wrap justify-content-between align-items-center gap-2">
+         <span>Feito para quem gosta de boas histórias.</span>
+         <nav class="social-links" aria-label="Redes sociais">
+            <a class="social-link" href="https://chat.whatsapp.com/CZsqiugC8tjLFhmuGAVz4y" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+            <a class="social-link" href="https://www.instagram.com/pagina.novetresquartos/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a class="social-link" href="https://maratona.app/@pagina934" target="_blank" rel="noopener noreferrer" aria-label="Maratona" title="Maratona"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M5 21V11a7 7 0 0 1 14 0v10l-2.33-2L14.33 21 12 19l-2.33 2L7.33 19 5 21zM8 12a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0zM13 12a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0z"/></svg></a>
+            <a class="social-link" href="https://linktr.ee/pagina.novetresquartos" target="_blank" rel="noopener noreferrer" aria-label="Linktree" title="Linktree"><i class="fa-brands fa-linktree" aria-hidden="true"></i></a>
+            <a class="social-link" href="https://superb-alloy-173.notion.site/Clube-do-Livro-P-gina-9-3-4-0e77af8730e6839e924e01e3d9ae8f85" target="_blank" rel="noopener noreferrer" aria-label="Notion" title="Notion"><i class="fa-brands fa-notion" aria-hidden="true"></i></a>
+         </nav><span>LEIA JUNTO <span aria-hidden="true">✳</span></span>
+      </footer>
+   </div>
+   <script src="js/script.js"></script>
+</body>
+
+</html>

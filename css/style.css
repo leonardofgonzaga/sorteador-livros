@@ -442,6 +442,144 @@ textarea.form-control.book-list {
    font-size: .7rem;
 }
 
+.sorteio-overlay {
+   position: fixed;
+   inset: 0;
+   z-index: 1050;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   padding: 20px;
+   background: rgba(35, 42, 61, .95);
+}
+
+body.sorteio-aberto {
+   overflow: hidden;
+}
+
+.sorteio-painel {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 22px;
+   width: min(480px, 100%);
+   text-align: center;
+   color: var(--cream);
+}
+
+.sorteio-etapa,
+.roleta-rotulo {
+   color: rgba(246, 224, 183, .75);
+   font-size: .65rem;
+   font-weight: 750;
+   letter-spacing: .13em;
+   text-transform: uppercase;
+}
+
+.sorteio-titulo {
+   margin: 0;
+   font-family: Georgia, "Times New Roman", serif;
+   font-size: 1.5rem;
+   font-weight: 400;
+   letter-spacing: -.02em;
+}
+
+.sorteio-contagem {
+   display: block;
+   min-height: 1em;
+   font-family: Georgia, "Times New Roman", serif;
+   font-size: 4.5rem;
+   line-height: 1;
+   color: var(--cream);
+}
+
+.roleta-bloco {
+   display: flex;
+   flex-direction: column;
+   gap: 8px;
+   width: 100%;
+}
+
+.roleta {
+   position: relative;
+   height: calc(56px * 3);
+   overflow: hidden;
+   border-radius: 14px;
+   background: var(--cream);
+   color: var(--ink);
+   box-shadow: 0 12px 35px rgba(0, 0, 0, .25);
+}
+
+.roleta::before,
+.roleta::after {
+   content: "";
+   position: absolute;
+   left: 0;
+   right: 0;
+   height: 56px;
+   z-index: 2;
+   pointer-events: none;
+}
+
+.roleta::before {
+   top: 0;
+   background: linear-gradient(var(--cream), rgba(246, 224, 183, 0));
+}
+
+.roleta::after {
+   bottom: 0;
+   background: linear-gradient(rgba(246, 224, 183, 0), var(--cream));
+}
+
+.roleta-destaque {
+   position: absolute;
+   top: 56px;
+   left: 0;
+   right: 0;
+   height: 56px;
+   z-index: 3;
+   border-block: 2px solid var(--ink);
+   background: rgba(35, 42, 61, .06);
+   pointer-events: none;
+}
+
+.roleta-faixa {
+   position: absolute;
+   top: 0;
+   left: 0;
+   right: 0;
+   will-change: transform;
+}
+
+.roleta-item {
+   height: 56px;
+   padding: 0 20px;
+   overflow: hidden;
+   font-size: .95rem;
+   font-weight: 700;
+   line-height: 56px;
+   white-space: nowrap;
+   text-overflow: ellipsis;
+}
+
+.cancelar-sorteio-button {
+   min-width: 200px;
+   margin-top: 8px;
+   padding: 12px 22px;
+   border: 1px solid rgba(246, 224, 183, .55);
+   border-radius: 9px;
+   background: transparent;
+   color: var(--cream);
+   font-size: .8rem;
+   font-weight: 700;
+}
+
+.cancelar-sorteio-button:hover,
+.cancelar-sorteio-button:focus-visible {
+   background: var(--cream);
+   color: var(--ink);
+}
+
 .hidden {
    display: none;
 }

@@ -131,6 +131,29 @@ João - 1984"></textarea>
          </nav><span>LEIA JUNTO <span aria-hidden="true">✳</span></span>
       </footer>
    </div>
+   <div id="sorteio-overlay" class="sorteio-overlay hidden" role="dialog" aria-modal="true"
+      aria-labelledby="sorteio-titulo">
+      <div class="sorteio-painel">
+         <span id="sorteio-etapa" class="sorteio-etapa"></span>
+         <h2 id="sorteio-titulo" class="sorteio-titulo">Preparando o sorteio</h2>
+         <span id="sorteio-contagem" class="sorteio-contagem" aria-live="assertive"></span>
+         <div class="roleta-bloco">
+            <span class="roleta-rotulo">Pessoa</span>
+            <div id="roleta-pessoas" class="roleta">
+               <div class="roleta-faixa"></div>
+               <div class="roleta-destaque"></div>
+            </div>
+         </div>
+         <div class="roleta-bloco">
+            <span class="roleta-rotulo">Livro</span>
+            <div id="roleta-livros" class="roleta">
+               <div class="roleta-faixa"></div>
+               <div class="roleta-destaque"></div>
+            </div>
+         </div>
+         <button type="button" class="cancelar-sorteio-button" onclick="cancelarSorteio()">Cancelar sorteio</button>
+      </div>
+   </div>
    <script src="js/script.js"></script>
 </body>
 
